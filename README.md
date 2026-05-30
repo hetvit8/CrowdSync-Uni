@@ -41,4 +41,4 @@ The script evaluates three primary variables:
 ### 📈 Roadmap
 - [x] **Day 1:** Build Logic Engine and User Input flow.
 - [x] **Day 2:** Implement SQLite Database for persistent memory.
-- [ ] **Day 3:** Create a "Search" function for students across campus.
+- [x] **Day 3:** Create a "Search" function for students across campus.
