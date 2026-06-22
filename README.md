@@ -1,44 +1,64 @@
 # CrowdSync-Uni
-# CrowdSync-Uni: Intelligent Study-Space Monitor
 
-### 📍 Project Overview
-CrowdSync-Uni is a system designed to solve the "across-campus" friction of finding a quality study spot. Instead of walking to a library only to find it loud or full, students use this logic engine to report and check live environmental statuses.
+**A command-line tool that helps students find a study spot that's actually usable — not just empty.**
 
-The system is specifically calibrated for **[Insert Your University Name Here]**, recognizing the difference between social libraries and strictly silent study zones.
+## The Problem
 
----
+Walking across campus only to find your library is either packed or unexpectedly loud is a familiar waste of time. Seat count alone doesn't tell the full story — a "social" library with open seats is still useless if you need silence, and a "Silent Zone" with people talking is worse than a busy café. CrowdSync-Uni treats **noise** and **occupancy** as two separate things and reasons about them together, rather than just tracking "full or not."
 
-### 🚀 Day 1 Progress: The Logic Engine
-The core of the system is a context-aware decision engine built in Python.
+## How It Works
 
-**Key Features implemented:**
-* **University Mapping:** Pre-defined locations including the Central Library and Silent Vaults.
-* **Qualitative Perception Scaling:** Translates human feelings (e.g., "Whisper-quiet") into structured data (1-5 scale).
-* **Occupancy Tracking:** A 3-tier seat availability system (Full, Few, Plenty).
-* **Contextual Alerts:** The system triggers "Protocol Breach" warnings specifically when noise is detected in designated Silent Zones.
+CrowdSync-Uni is a 4-script Python system backed by a local SQLite database:
 
----
+| Script | Purpose |
+|---|---|
+| `setup_db.py` | Creates the `reports` table (run once) |
+| `crowdsync.py` | Takes a live student report (location, noise, seats) and saves it |
+| `dashboard.py` | Shows the most recent report for every location, in a clean table |
+| `viewer.py` | Looks up the latest report for one specific location by name |
 
-### 🛠️ Tech Stack
-* **Language:** Python 3.x
-* **Logic:** Conditional Branching (Nested If/Else)
-* **Data Structure:** Python Dictionaries (Key-Value Mapping)
+A report is built from three inputs:
 
----
+- **Location** — one of 4 pre-mapped campus spots, including dedicated Silent Zones
+- **Noise Level** — 1 (Silent) to 5 (Chaotic)
+- **Seat Availability** — Full / Few Seats / Plenty of Space
 
-### 📋 How It Works (Day 1 Logic)
-The script evaluates three primary variables:
-1. **Location Type:** (Social vs. Silent)
-2. **Noise Level:** (1-5)
-3. **Seat Availability:** (0-2)
+The core logic lives in `crowdsync.py` and is zone-aware: a noise level that's totally fine in a social library triggers a **⚠️ Protocol Breach** warning if reported in a Silent Zone. That distinction — the same noise meaning something different depending on where you are — is the actual problem this project solves.
 
-**Example Logic:**
-- If Location = `The Vault` AND Noise >= `3`, Status = `⚠️ NOISY (Breach)`.
-- If Noise <= `2` AND Seats = `2`, Status = `✅ OPTIMAL`.
+```
+Location = Silent Zone  +  Noise ≥ 3   →  ⚠️ NOISY (Protocol Breach)
+Noise ≤ 2  +  Seats = Plenty           →  ✅ OPTIMAL
+```
 
----
+Every report is saved to `campus.db` with a timestamp, so the system builds a live history instead of resetting each run.
 
-### 📈 Roadmap
-- [x] **Day 1:** Build Logic Engine and User Input flow.
-- [x] **Day 2:** Implement SQLite Database for persistent memory.
-- [x] **Day 3:** Create a "Search" function for students across campus.
+## Getting Started
+
+```bash
+python3 setup_db.py    # one-time: creates campus.db
+python3 crowdsync.py   # submit a live report
+python3 dashboard.py   # view latest status for all locations
+python3 viewer.py      # look up one specific location
+```
+
+## Tech Stack
+
+- **Python 3** — core logic and CLI
+- **SQLite3** — persistent local storage across sessions
+- Zone-aware conditional logic (not just a flat noise/seat threshold)
+
+## Current Status
+
+Working and tested locally. Reports persist across runs via SQLite, and `crowdsync.py` validates numeric input so a bad entry fails gracefully instead of crashing the program.
+
+## Roadmap
+
+- [x] Core decision engine with zone-specific rules
+- [x] Persistent storage (SQLite)
+- [x] Input validation on the report flow
+- [ ] Web interface so reports can be submitted/viewed without running scripts locally
+- [ ] Expand location list beyond the current 4 mapped spots
+
+## Why This Project
+
+Most "is it crowded" tools only count people. The actual insight here is that occupancy and noise are independent variables — and a system that only tracks one is solving the wrong problem for a student who specifically needs quiet, not just space.
