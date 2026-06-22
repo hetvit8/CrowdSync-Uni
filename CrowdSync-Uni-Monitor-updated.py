@@ -39,8 +39,12 @@ if loc_choice in locations:
     seat_choice = input("Enter choice (0-2): ")
 
     # Convert to integers for logic
-    noise_lv = int(noise_choice)
-    seat_lv = int(seat_choice)
+    try:
+        noise_lv = int(noise_choice)
+        seat_lv = int(seat_choice)
+    except:
+        print("\n❌ Noise and Seats must be numbers. Please run the script again.")
+        exit()
 
     # --- SYSTEM LOGIC (The Brain) ---
     print("\n" + "-"*30)
