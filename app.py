@@ -1,1 +1,3 @@
-python3 app.py
+from flask import Flask
+import sqlite3
+import os
