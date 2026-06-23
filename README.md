@@ -56,8 +56,7 @@ Working and tested locally. Reports persist across runs via SQLite, and `crowdsy
 - [x] Core decision engine with zone-specific rules
 - [x] Persistent storage (SQLite)
 - [x] Input validation on the report flow
-- [ ] Web interface so reports can be submitted/viewed without running scripts locally
-- [ ] Expand location list beyond the current 4 mapped spots
+- [x] Web interface so reports can be submitted/viewed without running scripts locally
 
 ## Why This Project
 
