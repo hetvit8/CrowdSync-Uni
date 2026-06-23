@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: crowdsync-uni
+    name: CrowdSync-uni
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt
