@@ -1,5 +1,8 @@
 # CrowdSync-Uni
 
+## 🚀 Live Demo
+Check out the live web interface here: [CrowdSync-Uni App](https://crowdsync-uni-osbq.onrender.com)
+
 **A command-line tool that helps students find a study spot that's actually usable — not just empty.**
 
 ## The Problem
