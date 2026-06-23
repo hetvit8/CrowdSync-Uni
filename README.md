@@ -1,10 +1,5 @@
 # CrowdSync-Uni
 
-## 🚀 Live Demo
-Check out the live web interface here: [CrowdSync-Uni App](https://crowdsync-uni-osbq.onrender.com)
-
-**A command-line tool that helps students find a study spot that's actually usable — not just empty.**
-
 ## The Problem
 
 Walking across campus only to find your library is either packed or unexpectedly loud is a familiar waste of time. Seat count alone doesn't tell the full story — a "social" library with open seats is still useless if you need silence, and a "Silent Zone" with people talking is worse than a busy café. CrowdSync-Uni treats **noise** and **occupancy** as two separate things and reasons about them together, rather than just tracking "full or not."
@@ -64,3 +59,8 @@ Working and tested locally. Reports persist across runs via SQLite, and `crowdsy
 ## Why This Project
 
 Most "is it crowded" tools only count people. The actual insight here is that occupancy and noise are independent variables — and a system that only tracks one is solving the wrong problem for a student who specifically needs quiet, not just space.
+
+## 🚀 Live Demo
+Check out the live web interface here: [CrowdSync-Uni App](https://crowdsync-uni-osbq.onrender.com)
+
+**A command-line tool that helps students find a study spot that's actually usable — not just empty.**
