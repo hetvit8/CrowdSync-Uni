@@ -2,7 +2,6 @@ from flask import Flask, request
 import sqlite3
 import datetime
 import os
-from datetime import datetime
 import pytz 
 from zoneinfo import ZoneInfo
 
