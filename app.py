@@ -173,11 +173,13 @@ def show_dashboard():
     cursor = conn.cursor()
     # Newest report per location, ordered by most recently reported first.
     # We grab the latest row per location, then sort those by id descending.
+   # Newest report per location, ordered by most recently reported first.
     cursor.execute("""
-        SELECT location, noise_level, seats_level, timestamp
-        FROM reports
-        GROUP BY location
-        HAVING MAX(id)
+        SELECT location, noise_level, seats_level, timestamp 
+        FROM reports 
+        WHERE id IN (
+            SELECT MAX(id) FROM reports GROUP BY location
+        )
         ORDER BY id DESC
     """)
     rows = cursor.fetchall()
