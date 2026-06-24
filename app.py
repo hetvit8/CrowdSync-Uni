@@ -2,6 +2,9 @@ from flask import Flask, request
 import sqlite3
 import datetime
 import os
+from datetime import datetime
+import pytz 
+from zoneinfo import ZoneInfo
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 db_path = os.path.join(BASE_DIR, "campus.db")
@@ -227,7 +230,8 @@ def submit_report():
 
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
-        local_time = datetime.datetime.now().strftime("%Y-%m-%d %I:%M %p")
+        local_tz = ZoneInfo("Asia/Kolkata")
+        local_time = datetime.datetime.now(local_tz).strftime("%Y-%m-%d %I:%M %p")
         cursor.execute(
             "INSERT INTO reports (location, noise_level, seats_level, timestamp) VALUES (?, ?, ?, ?)",
             (place_name, noise_lv, seat_lv, local_time)
