@@ -38,6 +38,10 @@ if loc_choice in locations:
     print(" 0:Full | 1:Few Seats | 2:Plenty of Space")
     seat_choice = input("Enter choice (0-2): ")
 
+    if noise_choice not in ["1", "2", "3", "4", "5"] or seat_choice not in ["0", "1", "2"]:
+        print("\n❌ Noise must be 1-5 and Seats 0-2. Please run the script again.")
+        exit()
+
     # Convert to integers for logic
     try:
         noise_lv = int(noise_choice)

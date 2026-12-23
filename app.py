@@ -222,9 +222,14 @@ def show_dashboard():
 @app.route("/report", methods=["GET", "POST"])
 def submit_report():
     if request.method == "POST":
-        loc_choice = request.form["location"]
-        noise_lv = int(request.form["noise"])
-        seat_lv = int(request.form["seats"])
+        loc_choice = request.form.get("location")
+        noise_choice = request.form.get("noise")
+        seat_choice = request.form.get("seats")
+        if (loc_choice not in locations or noise_choice not in noise_lookup
+                or seat_choice not in seat_lookup):
+            return "Invalid report. Please go back and try again.", 400
+        noise_lv = int(noise_choice)
+        seat_lv = int(seat_choice)
         place_name = locations[loc_choice]
 
         conn = sqlite3.connect(db_path)

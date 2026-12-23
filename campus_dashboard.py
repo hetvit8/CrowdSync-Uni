@@ -24,8 +24,7 @@ def show_dashboard():
         query = """
             SELECT location, noise_level, seats_level 
             FROM reports 
-            GROUP BY location 
-            HAVING MAX(id)
+            WHERE id IN (SELECT MAX(id) FROM reports GROUP BY location)
         """
         cursor.execute(query)
         rows = cursor.fetchall()
@@ -48,7 +47,7 @@ def show_dashboard():
 
         # --- 5. THE LOOP (Processing each location) ---
         if not rows:
-            print("No reports found. Go to crowdsync.py to add some!")
+            print("No reports found. Run CrowdSync-Uni-Monitor-updated.py to add some!")
         else:
             for row in rows:
                 # row[0] = location name, row[1] = noise num, row[2] = seat num

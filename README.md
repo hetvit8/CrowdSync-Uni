@@ -6,14 +6,15 @@ Walking across campus only to find your library is either packed or unexpectedly
 
 ## How It Works
 
-CrowdSync-Uni is a 4-script Python system backed by a local SQLite database:
+CrowdSync-Uni is a Python system backed by a local SQLite database:
 
 | Script | Purpose |
 |---|---|
 | `setup_db.py` | Creates the `reports` table (run once) |
-| `crowdsync.py` | Takes a live student report (location, noise, seats) and saves it |
-| `dashboard.py` | Shows the most recent report for every location, in a clean table |
-| `viewer.py` | Looks up the latest report for one specific location by name |
+| `CrowdSync-Uni-Monitor-updated.py` | Takes a live student report (location, noise, seats) and saves it |
+| `campus_dashboard.py` | Shows the most recent report for every location, in a clean table |
+| `app.py` | Flask web app for submitting and viewing reports |
+| `check_status.py` | Looks up the latest report for one specific location by name |
 
 A report is built from three inputs:
 
@@ -21,7 +22,7 @@ A report is built from three inputs:
 - **Noise Level** — 1 (Silent) to 5 (Chaotic)
 - **Seat Availability** — Full / Few Seats / Plenty of Space
 
-The core logic lives in `crowdsync.py` and is zone-aware: a noise level that's totally fine in a social library triggers a **⚠️ Protocol Breach** warning if reported in a Silent Zone. That distinction — the same noise meaning something different depending on where you are — is the actual problem this project solves.
+The core logic lives in `CrowdSync-Uni-Monitor-updated.py` and is zone-aware: a noise level that's totally fine in a social library triggers a **⚠️ Protocol Breach** warning if reported in a Silent Zone. That distinction — the same noise meaning something different depending on where you are — is the actual problem this project solves.
 
 ```
 Location = Silent Zone  +  Noise ≥ 3   →  ⚠️ NOISY (Protocol Breach)
@@ -34,9 +35,9 @@ Every report is saved to `campus.db` with a timestamp, so the system builds a li
 
 ```bash
 python3 setup_db.py    # one-time: creates campus.db
-python3 crowdsync.py   # submit a live report
-python3 dashboard.py   # view latest status for all locations
-python3 viewer.py      # look up one specific location
+python3 CrowdSync-Uni-Monitor-updated.py   # submit a live report
+python3 campus_dashboard.py   # view latest status for all locations
+python3 check_status.py      # look up one specific location
 ```
 
 ## Tech Stack
@@ -47,7 +48,7 @@ python3 viewer.py      # look up one specific location
 
 ## Current Status
 
-Working and tested locally. Reports persist across runs via SQLite, and `crowdsync.py` validates numeric input so a bad entry fails gracefully instead of crashing the program.
+Working and tested locally. Reports persist across runs via SQLite, and `CrowdSync-Uni-Monitor-updated.py` validates numeric input so a bad entry fails gracefully instead of crashing the program.
 
 ## Roadmap
 
